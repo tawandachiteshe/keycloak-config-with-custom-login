@@ -12,7 +12,7 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: admin
       KC_HOSTNAME_STRICT: "false"
       KC_PROXY_HEADERS: "xforwarded"
-      KC_HOSTNAME: "bans-auth.umbiro.com"
+      # KC_HOSTNAME: "bans-auth.umbiro.com"
       PROXY_ADDRESS_FORWARDING: "true"
     ports:
       - 8080:8080
