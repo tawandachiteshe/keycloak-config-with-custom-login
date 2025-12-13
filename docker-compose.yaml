@@ -15,14 +15,6 @@ services:
       KC_PROXY_HEADERS: 'xforwarded'
       # KC_HOSTNAME: 'bans-auth.umbiro.com'
       PROXY_ADDRESS_FORWARDING: 'true'
-    labels:
-      - "traefik.enable=true"
-      - "traefik.http.routers.bans-auth.rule=Host(`auth.umbiro.com`)"
-      - "traefik.http.routers.bans-auth.entrypoints=websecure"
-      - "traefik.http.routers.bans-auth.tls.certresolver=letsencrypt"
-      - "traefik.http.services.bans-auth.loadbalancer.server.port=8080"
-    networks:
-        - dokploy-network
     depends_on:
       postgres:
         condition: service_healthy
@@ -46,12 +38,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 1
-    networks:
-        - dokploy-network  
 
 volumes:
   keycloak_data_bans:
 
-networks:
-  dokploy-network:
-    external: true
