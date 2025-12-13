@@ -1,5 +1,4 @@
 services:
-
   keycloak:
     image: keycloak/keycloak:latest # Or a specific version
     command: start-dev # Or 'start' for production
@@ -9,12 +8,12 @@ services:
       KC_DB_USERNAME: postgres
       KC_DB_PASSWORD: password
       KEYCLOAK_ADMIN: admin
-      KC_HTTP_ENABLED: 'true'
+      KC_HTTP_ENABLED: "true"
       KEYCLOAK_ADMIN_PASSWORD: admin
-      KC_HOSTNAME_STRICT: 'false'
-      KC_PROXY_HEADERS: 'xforwarded'
-      KC_HOSTNAME: 'bans-auth.umbiro.com'
-      PROXY_ADDRESS_FORWARDING: 'true'
+      KC_HOSTNAME_STRICT: "false"
+      KC_PROXY_HEADERS: "xforwarded"
+      KC_HOSTNAME: "bans-auth.umbiro.com"
+      PROXY_ADDRESS_FORWARDING: "true"
     depends_on:
       postgres:
         condition: service_healthy
@@ -38,7 +37,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 1
-
+    networks:
+      - dokploy-network
 volumes:
   keycloak_data_bans:
-
