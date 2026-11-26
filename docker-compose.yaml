@@ -22,8 +22,10 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-      # The Kgopelang Health login theme. Pick "kgopelang" in Realm settings > Themes > Login theme.
+      # The Kgopelang Health login and email themes, as "kgopelang". Also mounted as "bans-green",
+      # the name the realms were already set to, so they keep working without an admin change.
       - ./themes:/opt/keycloak/themes/kgopelang:ro
+      - ./themes:/opt/keycloak/themes/bans-green:ro
   postgres:
     image: ghcr.io/baosystems/postgis:16-3.5
     volumes:
