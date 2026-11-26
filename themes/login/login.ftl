@@ -1,12 +1,9 @@
 <#import "template.ftl" as layout>
-<#import "passkeys.ftl" as passkeys>
 <@layout.registrationLayout displayMessage=!messagesPerField.existsError('username','password') displayInfo=realm.password && realm.registrationAllowed && !registrationDisabled??; section>
     <#if section = "header">
+        ${msg("loginAccountTitle")}
     <#elseif section = "form">
         <div id="kc-form">
-       <div id="kc-logo-container">
-          <img src="${url.resourcesPath}/img/logo.png" alt="${realm.name} logo" id="kc-logo" />
-        </div>
           <div id="kc-form-wrapper">
             <#if realm.password>
                 <form id="kc-form-login" onsubmit="login.disabled = true; return true;" action="${url.loginAction}" method="post">
@@ -40,7 +37,7 @@
                                     aria-controls="password" data-password-toggle tabindex="4"
                                     data-icon-show="${properties.kcFormPasswordVisibilityIconShow!}" data-icon-hide="${properties.kcFormPasswordVisibilityIconHide!}"
                                     data-label-show="${msg('showPassword')}" data-label-hide="${msg('hidePassword')}">
-                                <i class="${properties.kcFormPasswordVisibilityIconShow!}" aria-hidden="true"></i>
+                                Show
                             </button>
                         </div>
 
@@ -82,7 +79,6 @@
             </#if>
             </div>
         </div>
-        <@passkeys.conditionalUIData />
         <script type="module" src="${url.resourcesPath}/js/passwordVisibility.js"></script>
     <#elseif section = "info" >
         <#if realm.password && realm.registrationAllowed && !registrationDisabled??>
