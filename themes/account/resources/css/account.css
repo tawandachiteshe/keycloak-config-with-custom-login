@@ -1,0 +1,221 @@
+/*
+ * Kgopelang Health look on Keycloak's account console (PatternFly 5): the app's font, neutral grey
+ * page, white surfaces, ink text, teal actions, 8px corners, 1px lines instead of shadows.
+ */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --kg-bg: #f7f8f9;
+  --kg-surface: #ffffff;
+  --kg-panel: #f1f3f5;
+  --kg-line: #e2e5e9;
+  --kg-ink: #111418;
+  --kg-ink-2: #4a5058;
+  --kg-teal: #00856f;
+  --kg-teal-strong: #005b4f;
+  --kg-font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --pf-v5-global--FontFamily--text: var(--kg-font);
+  --pf-v5-global--FontFamily--heading: var(--kg-font);
+  --pf-v5-global--FontFamily--redhatfont--text: var(--kg-font);
+  --pf-v5-global--FontFamily--redhatfont--heading: var(--kg-font);
+  --pf-v5-global--FontFamily--sans-serif: var(--kg-font);
+  --pf-v5-global--FontFamily--heading--sans-serif: var(--kg-font);
+  --pf-v5-global--FontFamily--redhatfont--sans-serif: var(--kg-font);
+  --pf-v5-global--FontFamily--redhatfont--heading--sans-serif: var(--kg-font);
+  --pf-v5-global--FontSize--md: 16px;
+  --pf-v5-global--Color--100: var(--kg-ink);
+  --pf-v5-global--Color--200: var(--kg-ink-2);
+  --pf-v5-global--BackgroundColor--100: var(--kg-surface);
+  --pf-v5-global--BackgroundColor--200: var(--kg-bg);
+  --pf-v5-global--BorderColor--100: var(--kg-line);
+  --pf-v5-global--primary-color--100: var(--kg-teal);
+  --pf-v5-global--primary-color--200: var(--kg-teal-strong);
+  --pf-v5-global--link--Color: var(--kg-teal-strong);
+  --pf-v5-global--link--Color--hover: var(--kg-ink);
+  --pf-v5-global--active-color--100: var(--kg-teal);
+  --pf-v5-global--BorderRadius--sm: 8px;
+  --pf-v5-global--BoxShadow--sm: none;
+  --pf-v5-global--BoxShadow--md: none;
+}
+
+body,
+.pf-v5-c-page,
+.pf-v5-c-page *:not(svg):not(path) {
+  font-family: var(--kg-font);
+}
+
+body,
+.pf-v5-c-page {
+  font-family: var(--kg-font);
+  color: var(--kg-ink);
+  --pf-v5-c-page--BackgroundColor: var(--kg-bg);
+}
+
+/* Top bar: white with a 1px line, like the app's, instead of black. */
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--BackgroundColor: var(--kg-surface);
+  --pf-v5-c-masthead--m-display-inline--PaddingTop: 12px;
+  --pf-v5-c-masthead--m-display-inline--PaddingBottom: 12px;
+  color: var(--kg-ink);
+  border-bottom: 1px solid var(--kg-line);
+}
+
+.pf-v5-c-masthead .pf-v5-c-button.pf-m-plain,
+.pf-v5-c-masthead .pf-v5-c-menu-toggle {
+  --pf-v5-c-button--m-plain--Color: var(--kg-ink);
+  --pf-v5-c-menu-toggle--Color: var(--kg-ink);
+  --pf-v5-c-menu-toggle--BackgroundColor: transparent;
+  --pf-v5-c-menu-toggle--before--BorderColor: var(--kg-line);
+  color: var(--kg-ink);
+}
+
+/* The account menu: a quiet outlined button, not a black box. */
+.pf-v5-c-masthead .pf-v5-c-menu-toggle:not(.pf-m-plain) {
+  border: 1px solid var(--kg-line);
+  border-radius: 8px;
+}
+
+.pf-v5-c-masthead .pf-v5-c-menu-toggle::before {
+  border: 0;
+}
+
+.pf-v5-c-masthead__brand img,
+.pf-v5-c-brand {
+  height: 28px;
+  width: auto;
+}
+
+/* Side menu: the page's grey with a 1px line, the current item in ink with a teal bar. */
+.pf-v5-c-page__sidebar {
+  --pf-v5-c-page__sidebar--BackgroundColor: var(--kg-bg);
+  border-right: 1px solid var(--kg-line);
+  box-shadow: none;
+}
+
+.pf-v5-c-nav {
+  --pf-v5-c-nav__link--Color: var(--kg-ink-2);
+  --pf-v5-c-nav__link--hover--Color: var(--kg-ink);
+  --pf-v5-c-nav__link--m-current--Color: var(--kg-ink);
+  --pf-v5-c-nav__link--hover--BackgroundColor: var(--kg-panel);
+  --pf-v5-c-nav__link--m-current--BackgroundColor: var(--kg-panel);
+  --pf-v5-c-nav__link--before--BorderColor: transparent;
+  --pf-v5-c-nav__link--m-current--after--BorderColor: var(--kg-teal);
+  --pf-v5-c-nav__link--FontSize: 16px;
+}
+
+.pf-v5-c-nav__item,
+.pf-v5-c-nav__section,
+.pf-v5-c-nav__list,
+.pf-v5-c-divider {
+  --pf-v5-c-divider--BackgroundColor: var(--kg-line);
+  --pf-v5-c-nav__item--before--BorderColor: var(--kg-line);
+  --pf-v5-c-nav__item--m-expanded--before--BorderColor: var(--kg-line);
+  border-color: var(--kg-line);
+}
+
+/* Page sections on white with a line under them, no shadows. */
+.pf-v5-c-page__main-section {
+  --pf-v5-c-page__main-section--BackgroundColor: var(--kg-bg);
+}
+
+.pf-v5-c-page__main-section.pf-m-light,
+.pf-v5-c-card {
+  --pf-v5-c-page__main-section--m-light--BackgroundColor: var(--kg-surface);
+  --pf-v5-c-card--BoxShadow: none;
+  border-bottom: 1px solid var(--kg-line);
+}
+
+/* Inputs: a full 1px border with 8px corners (PatternFly draws only an underline), 44px tall. */
+.pf-v5-c-form-control {
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.pf-v5-c-form-control::before {
+  border: 1px solid #c3c8cf;
+  border-radius: 8px;
+}
+
+.pf-v5-c-form-control::after {
+  border: 0;
+}
+
+.pf-v5-c-form-control:hover::before {
+  border-color: var(--kg-ink-2);
+}
+
+.pf-v5-c-form-control:focus-within::before {
+  border: 2px solid var(--kg-teal-strong);
+}
+
+.pf-v5-c-form-control.pf-m-readonly,
+.pf-v5-c-form-control.pf-m-disabled {
+  --pf-v5-c-form-control--m-readonly--BackgroundColor: var(--kg-panel);
+  --pf-v5-c-form-control--m-disabled--BackgroundColor: var(--kg-panel);
+}
+
+.pf-v5-c-form__label-text {
+  font-weight: 600;
+}
+
+.pf-v5-c-button {
+  --pf-v5-c-button--BorderRadius: 8px;
+  --pf-v5-c-button--FontWeight: 600;
+  min-height: 44px;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--kg-teal);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--kg-teal-strong);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--kg-teal-strong);
+}
+
+.pf-v5-c-button.pf-m-link {
+  --pf-v5-c-button--m-link--Color: var(--kg-teal-strong);
+  --pf-v5-c-button--m-link--hover--Color: var(--kg-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kg-teal-strong);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-masthead .pf-v5-c-menu-toggle::after {
+  border: 0;
+}
+
+/* Page titles bold, like the app's. */
+.pf-v5-c-page__main-section .pf-v5-c-title.pf-m-2xl,
+.pf-v5-c-page__main-section h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pf-v5-c-title {
+  font-weight: 600;
+}
+
+/* Outlined buttons (Update, Set up…): ink on white with a grey line, like the app's. */
+.pf-v5-c-button.pf-m-secondary {
+  --pf-v5-c-button--m-secondary--Color: var(--kg-ink);
+  --pf-v5-c-button--m-secondary--BackgroundColor: var(--kg-surface);
+  --pf-v5-c-button--m-secondary--after--BorderColor: #c3c8cf;
+  --pf-v5-c-button--m-secondary--hover--Color: var(--kg-ink);
+  --pf-v5-c-button--m-secondary--hover--BackgroundColor: var(--kg-panel);
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(--kg-ink-2);
+  --pf-v5-c-button--m-secondary--focus--Color: var(--kg-ink);
+  --pf-v5-c-button--m-secondary--focus--after--BorderColor: var(--kg-teal-strong);
+}
+
+/* Current item in the side menu, nested ones too: a teal bar, never blue. */
+.pf-v5-c-nav .pf-v5-c-nav__link.pf-m-current::after,
+.pf-v5-c-nav .pf-v5-c-nav__link.pf-m-current:hover::after {
+  border-color: var(--kg-teal);
+}

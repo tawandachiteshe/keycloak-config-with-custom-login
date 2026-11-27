@@ -1,4 +1,4 @@
-# Keycloak with the Kgopelang Health login and email themes built in. Copying them into the image
+# Keycloak with the Kgopelang Health login, email and account themes built in. Copying them into the image
 # (rather than mounting ./themes) means they're there however the server runs the compose file.
 #
 # Same image as before. Keep the tag at least as new as what the server runs: Keycloak migrates its
