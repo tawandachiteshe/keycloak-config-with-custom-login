@@ -298,6 +298,20 @@ button[type="submit"]:focus-visible {
   outline-offset: 2px;
 }
 
+/* Cancel and other secondary actions: outlined, below the main button. */
+.kc-button.kc-button-secondary,
+button[type="submit"].kc-button-secondary {
+  margin-top: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.kc-button.kc-button-secondary:hover,
+button[type="submit"].kc-button-secondary:hover {
+  background: var(--panel);
+}
+
 .kc-button:disabled,
 input[type="submit"]:disabled {
   opacity: 0.7;
